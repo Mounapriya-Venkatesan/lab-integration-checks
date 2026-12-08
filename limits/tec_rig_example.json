@@ -1,0 +1,11 @@
+{
+  "_note": "TEMPLATE for your own Peltier rig. Set setpoint_C and the limits to match your test plan BEFORE running. MAX6675 resolution is 0.25 C, so bands tighter than about 0.5 C are not meaningful.",
+  "temperature": {
+    "setpoint_C": 10.0,
+    "settle_band_C": 0.5,
+    "settle_time_max_s": 600,
+    "post_settle_pp_max_C": 1.0,
+    "steady_state_error_max_C": 0.5,
+    "stability_window_s": 300
+  }
+}

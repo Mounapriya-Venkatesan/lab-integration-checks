@@ -1,0 +1,26 @@
+{
+  "_note": "Illustrative limits for the SYNTHETIC testbed scenarios. Not specifications for any real system.",
+  "vacuum": {
+    "final_pressure_max_torr": 1e-10,
+    "threshold_torr": 1e-09,
+    "time_to_threshold_max_h": 24,
+    "final_trend_window_h": 2,
+    "final_trend_max_decades_per_h": 0.02
+  },
+  "laser_power": {
+    "relative_rms_max": 0.005,
+    "drift_max_fraction": 0.01,
+    "allan_tau_s": 100,
+    "allan_dev_max": 0.002,
+    "step_window_s": 10,
+    "step_max_fraction": 0.01
+  },
+  "temperature": {
+    "setpoint_C": 25.0,
+    "settle_band_C": 0.05,
+    "settle_time_max_s": 300,
+    "post_settle_pp_max_C": 0.02,
+    "steady_state_error_max_C": 0.01,
+    "stability_window_s": 300
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "subsystem": "vacuum",
+    "check": "final pressure (median of last 10 samples)",
+    "measured": 5.716880484310875e-11,
+    "limit": "<= 1.0e-10",
+    "status": "PASS",
+    "unit": "Torr"
+  },
+  {
+    "subsystem": "vacuum",
+    "check": "time to reach 1e-09 Torr",
+    "measured": 18.116666666666667,
+    "limit": "<= 24",
+    "status": "PASS",
+    "unit": "h"
+  },
+  {
+    "subsystem": "vacuum",
+    "check": "log10 pressure trend, final 2 h",
+    "measured": -0.010394828978315656,
+    "limit": "<= 0.02",
+    "status": "PASS",
+    "unit": "decades/h"
+  },
+  {
+    "subsystem": "laser_power",
+    "check": "relative RMS noise (detrended)",
+    "measured": 0.0009972017651810816,
+    "limit": "<= 0.005",
+    "status": "PASS",
+    "unit": "fraction"
+  },
+  {
+    "subsystem": "laser_power",
+    "check": "linear drift over record",
+    "measured": 0.0019619128884725743,
+    "limit": "<= 0.01",
+    "status": "PASS",
+    "unit": "fraction"
+  },
+  {
+    "subsystem": "laser_power",
+    "check": "Allan deviation at tau = 100 s",
+    "measured": 0.00011720115646026222,
+    "limit": "<= 0.002",
+    "status": "PASS",
+    "unit": "fraction"
+  },
+  {
+    "subsystem": "laser_power",
+    "check": "largest step between 10 s means",
+    "measured": 0.0011443191178543977,
+    "limit": "<= 0.01",
+    "status": "PASS",
+    "unit": "fraction"
+  },
+  {
+    "subsystem": "temperature",
+    "check": "settling time to +/-0.05 C of 25.0 C",
+    "measured": 149.0,
+    "limit": "<= 300",
+    "status": "PASS",
+    "unit": "s"
+  },
+  {
+    "subsystem": "temperature",
+    "check": "peak-to-peak over final 300 s",
+    "measured": 0.06366979295090047,
+    "limit": "<= 0.02",
+    "status": "FAIL",
+    "unit": "C"
+  },
+  {
+    "subsystem": "temperature",
+    "check": "steady-state error over final 300 s",
+    "measured": 4.0088063677501395e-06,
+    "limit": "<= 0.01",
+    "status": "PASS",
+    "unit": "C"
+  }
+]
