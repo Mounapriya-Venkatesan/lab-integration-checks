@@ -58,6 +58,7 @@ is caught by the other two vacuum checks.
   applies limits, returns PASS/FAIL/SKIPPED results.
 - `labcheck/report.py`: writes `report.md`, `results.json` and PNG plots.
 - `labcheck/synth.py`: synthetic scenarios with deterministic seeds.
+- `tools/capture_serial.py`: records the Arduino logger's serial output to a labcheck-ready CSV.
 - `tests/test_labcheck.py`: metric correctness, fault isolation per scenario, schema errors,
   missing-file handling, and CLI exit codes.
 
@@ -65,7 +66,15 @@ is caught by the other two vacuum checks.
 
 1. Wire the MAX6675 and upload `arduino/max6675_logger.ino` (set the pins first; this sketch
    has **not** been compiled or run on hardware yet).
-2. Capture the serial output to `real/temperature.csv` (header `time_s,temp_C`).
+2. Close the Arduino Serial Monitor, then record the serial output to `real/temperature.csv`.
+   Start recording before you switch on the TEC or change its setpoint (settling time is
+   measured from the first row), and record for at least settle time + stability window:
+   ```bash
+   pip install pyserial
+   python tools/capture_serial.py --port COM3 --out real/temperature.csv --minutes 20
+   ```
+   Use `/dev/cu.usbmodem…` on macOS or `/dev/ttyACM0` on Linux. The script skips boot noise
+   and garbled lines and keeps timestamps strictly increasing, as labcheck requires.
 3. Edit `limits/tec_rig_example.json` to your setpoint and test-plan limits. The MAX6675
    reads in 0.25 C steps, so bands tighter than about 0.5 C mean little.
 4. `python -m labcheck run --data real --limits limits/tec_rig_example.json --out real_report`
